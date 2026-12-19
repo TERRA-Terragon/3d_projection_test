@@ -8,7 +8,7 @@ import math
 W, H = 80, 40
 
 func_x = 0.0
-
+count_object_drawed = set()
 class vertex:
     def __init__(self,x:float,y:float,z:float):
         self.x=x
@@ -56,7 +56,8 @@ def add_to_func(x:float)->float:
     return x
 buf = [[' '] * W for _ in range(H)]                     #экран
 def clear_screen():
-    subprocess.run('cls' if os.name == 'nt' else 'clear', shell=True)
+    # subprocess.run('cls' if os.name == 'nt' else 'clear', shell=True)
+    print("\033")
 def skreen_pos_transfort(p_x: float,p_y:float):         #позиция вывода на экране
     point_x = int((p_x * 0.5 + 0.5) * W)                # позиция x
     point_y = int((1.0 - (p_y * 0.5 + 0.5)) * H)        # позиция y
@@ -64,21 +65,27 @@ def skreen_pos_transfort(p_x: float,p_y:float):         #позиция выво
     print(f"->>>>>{point_x} {point_y}")
     return (point_x, point_y)
 
-def draw(pos:tuple):
+def draw_in_buffer(pos :tuple):
     if 0 <= pos[0] < W and 0 <= pos[1] < H:
         buf[pos[1]][pos[0]] = '*'
+def draw_on_screen():
+    global buf
     for row in buf:
         print(''.join(row))
+    buf = [[' '] * W for _ in range(H)]
+
+
 
 while True:
     func_x=add_to_func(func_x)
-    print( f"{math.sin(func_x):.4f} ")
+    print( f"func sin = {math.sin(func_x):.4f} ")
+    print(f"list of active vertex :{count_object_drawed}")
     for vetx in vert_list:                                    #отрисовка всех вертексов
         vetx.func_x(func_x)
-        draw(skreen_pos_transfort(vetx.x, vetx.y))
+        draw_in_buffer(skreen_pos_transfort(vetx.x, vetx.y))
+    draw_on_screen()
 
-
-    time.sleep(1)
+    time.sleep(500 / 1000)
     clear_screen()
 
 
