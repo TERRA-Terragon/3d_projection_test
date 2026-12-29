@@ -15,6 +15,23 @@ class Point:
         self.x = x
         self.y = y
         self.z = z
+    def __add__(self, other):
+        if isinstance(other, Point):
+            return Vector(self.x + other.x, self.y + other.y, self.z + other.z)
+        if isinstance(other, Vector):
+            return Point(self.x + other.x, self.y + other.y, self.z + other.z)
+    def __sub__(self, other):
+        if isinstance(other, Point):
+            return Point(self.x - other.x, self.y - other.y, self.z - other.z)
+        if isinstance(other, Vector):
+            return Point(self.x - other.x, self.y - other.y, self.z - other.z)
+    def se(self):
+        return (f"*({self.x},{self.y},{self.z})")
+class Vector:
+    def __init__(self,x,y,z):
+        self.x = x
+        self.y = y
+        self.z = z
     def __add__(self, other : "vector"):
         if isinstance(other, Point):
             return Vector(self.x + other.x, self.y + other.y, self.z + other.z)
@@ -22,22 +39,11 @@ class Point:
             return Point(self.x + other.x, self.y + other.y, self.z + other.z)
     def __sub__(self, other: "point"):
         if isinstance(other, Point):
-            return Vector(self.x - other.x, self.y - other.y, self.z - other.z)
+            return Point(self.x - other.x, self.y - other.y, self.z - other.z)
         if isinstance(other, Vector):
             return Point(self.x - other.x, self.y - other.y, self.z - other.z)
     def se(self):
-        return (f"({self.x},{self.y},{self.z})")
-class Vector:
-    def __init__(self,x,y,z):
-        self.x = x
-        self.y = y
-        self.z = z
-    def __add__(self, other : "vector"):
-        return Point(self.x+other.x,self.y+other.y,self.z+other.z)
-    def __sub__(self, other: "point"):
-        return Point(other.x-self.x,other.y-self.y,other.z-self.z)
-    def se(self):
-        return (f"({self.x},{self.y},{self.z})")
+        return (f"Vec({self.x},{self.y},{self.z})")
 class vertex:
     def __init__(self,x:float,y:float,z:float):
         self.x=x
@@ -105,4 +111,12 @@ def draw_on_screen():
 #     count_object_drawed.clear()
 #     # clear_screen()
 
-print(Point(1,2,3).se())
+# print(Point(1,2,3).se())
+point1 = Point(1,2,1)
+point2 = Point(0,4,4)
+vector1 = Vector(2,0,0)
+vector2 = (point1+point2)
+vector1 = (vector1+vector2)
+print((point1+vector1).se())
+print((point2+vector2).se())
+
